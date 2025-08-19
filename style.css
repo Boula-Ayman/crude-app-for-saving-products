@@ -1,0 +1,290 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(135deg, #e0eafc 0%, #cfdef3 100%);
+  color: #333;
+  font-family: "Segoe UI", "Times New Roman", Times, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.crud {
+  width: 90%;
+  max-width: 900px;
+  margin: 40px auto;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 24px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1);
+  padding: 32px 24px;
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(173, 216, 230, 0.5);
+  animation: fadeIn 1s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.head {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 2.2rem;
+  text-align: center;
+  margin-bottom: 28px;
+  color: #00eaff; /* Reverted to original color */
+  text-shadow: 0 2px 16px #007cf0a0; /* Reverted to original text-shadow */
+}
+
+input {
+  width: 100%;
+  padding: 12px 16px;
+  margin: 10px 0 18px 0;
+  border: none;
+  border-radius: 10px;
+  background: rgba(240, 248, 255, 0.95);
+  color: #333;
+  font-size: 1.05rem;
+  transition: box-shadow 0.3s, transform 0.2s;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+input:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px #3a86ff, 0 2px 12px #3a86ff44;
+  transform: scale(1.04);
+}
+
+small {
+  width: 15%;
+  color: #3a86ff;
+  font-size: 0.98em;
+}
+
+#total {
+  background: linear-gradient(90deg, #6a82fb 60%, #fc5c7d 100%);
+  text-align: center;
+  padding: 12px 0;
+  border-radius: 10px;
+  font-weight: bold;
+  font-size: 1.2em;
+  margin-bottom: 18px;
+  color: #fff;
+  letter-spacing: 1px;
+  box-shadow: 0 2px 12px #6a82fb33;
+}
+
+#total::before {
+  content: "Total: ";
+}
+
+.btn {
+  border-radius: 20px;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s, transform 0.2s;
+  padding: 12px 32px;
+  border: none;
+  background: linear-gradient(90deg, #3a86ff 0%, #6a82fb 100%);
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px 4px;
+  box-shadow: 0 2px 8px rgba(58, 134, 255, 0.12);
+  font-size: 1.05em;
+  letter-spacing: 1px;
+}
+
+.btn.secondary {
+  background: linear-gradient(90deg, #06d6a0 0%, #1b998b 100%);
+  color: #fff;
+}
+
+.btn.secondary:hover {
+  background: linear-gradient(90deg, #1b998b 0%, #06d6a0 100%);
+  color: #fff;
+}
+
+.btnSearch {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+#searchTitle,
+#searchCategory {
+  flex: 1;
+  margin-right: 8px;
+}
+
+table {
+  text-align: center;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 1.2s;
+}
+
+th,
+td {
+  padding: 16px 12px;
+  border-bottom: 1px solid rgba(173, 216, 230, 0.5);
+  transition: background 0.2s, color 0.2s;
+}
+
+th {
+  background: linear-gradient(90deg, #3a86ff 0%, #6a82fb 100%);
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.08em;
+  border: none;
+}
+
+tr:nth-child(even) {
+  background: #f0f8ffcc;
+}
+
+tr:hover {
+  background: rgba(173, 216, 230, 0.3);
+  color: #333;
+}
+
+#update,
+#delete {
+  padding: 10px 28px;
+  font-size: 1em;
+}
+
+#delete {
+  background: linear-gradient(90deg, #ff6b6b 60%, #ee5253 100%);
+}
+
+/* Add this new rule for #deleteAll text color */
+#deleteAll {
+  /* Reverted to i
+  
+  
+  nherited color, no explicit color here */
+}
+
+@media (max-width: 900px) {
+  .crud {
+    width: 98%;
+    padding: 16px 4px;
+  }
+  table,
+  th,
+  td {
+    font-size: 0.95em;
+    padding: 8px 4px;
+  }
+  .btn,
+  #update,
+  #delete,
+  #deleteAll {
+    padding: 8px 10px;
+    font-size: 0.95em;
+  }
+}
+
+@media (max-width: 600px) {
+  table,
+  thead,
+  tbody,
+  th,
+  td,
+  tr {
+    display: block;
+  }
+  thead tr {
+    display: none;
+  }
+  td {
+    position: relative;
+    padding-left: 50%;
+    text-align: left;
+    border: none;
+    border-bottom: 1px solid rgba(173, 216, 230, 0.5);
+  }
+  td:before {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 45%;
+    white-space: nowrap;
+    color: #3a86ff;
+    font-weight: bold;
+    content: attr(data-label);
+  }
+  @media (max-width: 600px) {
+    table,
+    thead,
+    tbody,
+    th,
+    td,
+    tr {
+      display: block;
+      width: 100%;
+    }
+    thead {
+      display: none;
+    }
+    tr {
+      margin-bottom: 18px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px 0;
+    }
+    td {
+      position: relative;
+      padding-left: 48%;
+      padding-top: 12px;
+      padding-bottom: 12px;
+      text-align: left;
+      border: none;
+      border-bottom: 1px solid rgba(173, 216, 230, 0.5);
+      min-height: 36px;
+      font-size: 1em;
+      background: none;
+    }
+    td:last-child {
+      border-bottom: none;
+    }
+    td:before {
+      position: absolute;
+      top: 12px;
+      left: 16px;
+      width: 45%;
+      white-space: nowrap;
+      color: #3a86ff;
+      font-weight: bold;
+      content: attr(data-label);
+      font-size: 1em;
+      text-align: left;
+    }
+    /* Make buttons fill width for easier tapping */
+    .btn,
+    #update,
+    #delete {
+      width: 90%;
+      margin: 6px auto;
+      display: block;
+      font-size: 1em;
+      padding: 10px 0;
+    }
+  }
+}

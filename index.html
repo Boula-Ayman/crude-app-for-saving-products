@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Cruds</title>
+  </head>
+
+  <body>
+    <div class="crud">
+      <div class="head">
+        <h2 class="text-center mt-5">Crud</h2>
+        <p class="text-center mt-2">Product Management System</p>
+      </div>
+
+      <div class="inputs row">
+        <!-- <input class="col-10" type="text" id="title" placeholder="Title"> -->
+        <input
+          type="text"
+          id="title"
+          class="form-control col-8"
+          placeholder="Title"
+        />
+        <div class="price mt-2 ps-0 d-flex w-100">
+          <input
+            onkeyup="getTotal()"
+            class="form-control w-25 me-2"
+            type="number"
+            id="price"
+            placeholder="Price"
+          />
+          <input
+            onkeyup="getTotal()"
+            class="form-control w-25 me-2"
+            type="number"
+            id="taxes"
+            placeholder="Taxes"
+          />
+          <input
+            onkeyup="getTotal()"
+            class="form-control w-25 me-2"
+            type="number"
+            id="ads"
+            placeholder="Ads"
+          />
+          <input
+            onkeyup="getTotal()"
+            class="form-control w-25 me-2"
+            type="number"
+            id="discount"
+            placeholder="Discount"
+          />
+          <small class="ps-0 me-0" id="total"></small>
+        </div>
+        <input
+          type="number"
+          id="count"
+          class="form-control col-8 mt-2"
+          placeholder="Count"
+        />
+        <input
+          type="text"
+          id="category"
+          class="form-control col-8 mt-2"
+          placeholder="Category"
+        />
+        <div class="btn-div w-100">
+          <button class="btn btn-primary w-100 mt-2" id="submit">Create</button>
+        </div>
+      </div>
+      <div class="outputs">
+        <div class="searchBlock mt-2">
+          <div class="col-12">
+            <input
+              onkeyup="searchData(this.value)"
+              type="text"
+              class="form-control"
+              id="search"
+              placeholder="Search"
+            />
+          </div>
+          <div class="btnSearch">
+            <button
+              onclick="getSearchMod(this.id)"
+              id="searchTitle"
+              type="button"
+              class="btn btn-info mt-2"
+            >
+              Search By Title
+            </button>
+            <button
+              onclick="getSearchMod(this.id)"
+              id="searchCategory"
+              type="button"
+              class="btn btn-info mt-2"
+            >
+              Search By Category
+            </button>
+          </div>
+        </div>
+        <div id="deleteAll" class="d-grid gap-2 mt-3"></div>
+        <div class="row">
+          <table class="table table-primary mt-3">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Price</th>
+                <th>Taxes</th>
+                <th>Ads</th>
+                <th>Discount</th>
+                <th>Total</th>
+                <th>Category</th>
+                <th>Update</th>
+                <th>Delete</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="main.js"></script>
+  </body>
+</html>
